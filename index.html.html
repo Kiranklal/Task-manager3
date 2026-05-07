@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input {
+      width: 95%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: darkblue;
+    }
+
+    ul {
+      padding: 0;
+    }
+
+    li {
+      list-style: none;
+      background: #eee;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .task-text {
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .edit-btn {
+      background: orange;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Task Manager</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+
+    <button class="add-btn" onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+  </div>
+
+  <script>
+
+    function addTask() {
+
+      const input = document.getElementById("taskInput");
+      const taskText = input.value;
+
+      if (taskText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create list item
+      const li = document.createElement("li");
+
+      // Task text
+      const span = document.createElement("span");
+      span.textContent = taskText;
+      span.className = "task-text";
+
+      // Mark task completed
+      span.onclick = function () {
+        span.classList.toggle("completed");
+      };
+
+      // Edit button
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.className = "edit-btn";
+
+      editBtn.onclick = function () {
+
+        const newTask = prompt("Edit task:", span.textContent);
+
+        if (newTask !== null && newTask !== "") {
+          span.textContent = newTask;
+        }
+
+      };
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "delete-btn";
+
+      deleteBtn.onclick = function () {
+        li.remove();
+      };
+
+      // Add elements to list item
+      li.appendChild(span);
+      li.appendChild(editBtn);
+      li.appendChild(deleteBtn);
+
+      // Add list item to task list
+      document.getElementById("taskList").appendChild(li);
+
+      // Clear input field
+      input.value = "";
+
+    }
+
+  </script>
+
+</body>
+</html>
